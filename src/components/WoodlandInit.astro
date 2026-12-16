@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 ---
-<ClientRouter />
+<ClientRouter fallback="swap" />
 <script is:inline data-astro-rerun>
   try {
     if (sessionStorage.getItem('woodland-initialized')) {
@@ -25,7 +25,8 @@ import { ClientRouter } from 'astro:transitions';
 </script>
 
 <style is:global>
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  ::view-transition-old(root) { animation: none; opacity: 0; }
+  ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
   ::view-transition-new(case-scroll-cue) { animation: woodland-cue-appear .9s ease-out both; }
   @keyframes woodland-cue-appear { from { opacity: 0; } to { opacity: 1; } }
   .woodland-page main { view-transition-name: portfolio-content; }

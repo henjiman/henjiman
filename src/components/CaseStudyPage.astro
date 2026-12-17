@@ -63,7 +63,6 @@ const creatureConfig = projectCreatures[project];
 		<meta name="description" content={description} />
 		<ShareMeta title={pageTitle} description={description} image={shareImage} imageAlt={`${heading} project screenshot`} />
 		<FaviconLinks />
-		{creatureConfig.characters.map((character) => <link rel="preload" as="image" href={character.image} fetchpriority="high" />)}
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
 	</head>
@@ -84,7 +83,6 @@ const creatureConfig = projectCreatures[project];
 							aria-hidden="true"
 							loading="eager"
 							decoding="sync"
-							fetchpriority="high"
 							style={`--creature-width:${character.widthEm}em;--creature-left:${character.leftEm}em;--creature-perch:${character.perchEm}em;--creature-rotation:${character.rotationDeg ?? 0}deg;--creature-origin:${character.transformOrigin ?? 'center'}`}
 						/>)}
 					</div>

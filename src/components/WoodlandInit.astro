@@ -12,6 +12,12 @@ import { ClientRouter } from 'astro:transitions';
 </script>
 
 <script>
+  if (CSS.supports('(-moz-appearance: none)')) {
+    document.addEventListener('astro:before-swap', event => {
+      event.viewTransition.skipTransition();
+    });
+  }
+
   document.addEventListener('astro:page-load', () => {
     const state = location.pathname.startsWith('/work/') ? 'in' : 'out';
     requestAnimationFrame(() => {
